@@ -1,0 +1,4 @@
+interface:
+  display_name: "年度总结网站"
+  short_description: "从一份年度回忆生成珠子重排与冬日针织两种可离线浏览的互动网站"
+  default_prompt: "用 $year-in-review 把我的年度回忆做成两个互动网站。"

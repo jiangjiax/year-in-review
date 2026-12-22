@@ -1,0 +1,51 @@
+<style>
+#maker,#makerCard{font:14px/1.6 "ZhS",serif}
+#maker{position:fixed;z-index:58;left:5vw;top:calc(5vh + 24px);padding:5px 12px;border:1px solid #fff8;border-radius:24px;background:#15202cc9;color:#fff7e2;cursor:pointer;font-size:12px}
+body:has(#fin) #maker{left:3vw;top:calc(3vh + 65px);color:#8e1820;background:#fff4df;border:1px dashed}
+#makerCard{width:min(310px,74vw);padding:26px;border:4px double #9b3033;color:#822029;background:#fff6e4;text-align:center;box-shadow:0 15px 75px #19070b66}
+#makerCard::backdrop{background:#14081099}
+#makerCard b{font-size:23px}
+#makerCard a,#makerCard button{display:block;width:100%;box-sizing:border-box;margin:9px auto;padding:9px;background:#a21926;color:#fff8e8;font:inherit;border:none;cursor:pointer;text-decoration:none}
+#makerCard button:last-child{color:#822029;background:none}
+body:has(#fin.on) #maker,body:has(#wish.show) #maker{font-size:14px}
+@media(max-aspect-ratio:4/5){
+#maker{top:calc(max(4.6vh,env(safe-area-inset-top)) + 24px);left:6vw;font-size:11px;padding:3px 7px}
+body:has(#fin) #maker{left:12px;top:calc(max(12px,env(safe-area-inset-top)) + 40px)}
+#mark{max-width:40vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+}
+
+body:not(:has(#fin)) #maker{top:auto;bottom:max(2.5vh,env(safe-area-inset-bottom))}
+body:has(#fin.on) #maker,body:has(#wish[style*="opacity: 1"]) #maker{background:#fff3d7;color:#902524;border:1px solid #9a342a}
+@media(max-height:500px){#maker{font-size:10px;padding:3px 6px}}
+@media(max-aspect-ratio:4/5){body:has(#fin) #mark{max-width:32vw}}
+</style>
+<button id="maker" aria-haspopup="dialog">模板 · 鲤哥 builder ↗</button>
+<dialog id="makerCard" aria-label="模板作者">
+<span>年度总结网站 · 模板作者</span><br><b>鲤哥 builder</b>
+<p>我用 AI 做网站、游戏和有趣的小工具。<br>来看看它们是怎么做出来的。</p>
+<a href="https://www.xiaohongshu.com/user/profile/621120b200000000100083d8" target="_blank" rel="noopener noreferrer">去小红书关注我 ↗</a>
+<a href="https://www.douyin.com/user/MS4wLjABAAAA1fI7d9v1yO23iqCtPbnVeyIMVrEPkwwUthtsenNL7xjHu2DBYkCJaupxdbR01Ham" target="_blank" rel="noopener noreferrer">抖音 ↗</a>
+<a href="https://space.bilibili.com/9075630" target="_blank" rel="noopener noreferrer">哔哩哔哩 ↗</a>
+<button id="copyMaker">视频号 · 复制「鲤哥builder」</button>
+<button id="backToStory">继续看年度总结</button>
+</dialog>
+<script>
+(()=>{
+ const button=document.getElementById('maker'), card=document.getElementById('makerCard');
+ button.onclick=e=>{e.stopPropagation();card.showModal()};
+ card.onclick=e=>{e.stopPropagation();if(e.target===card||e.target.id==='backToStory')card.close()};
+ for(const key of ['wheel','touchstart','touchmove','touchend','keydown'])card.addEventListener(key,e=>e.stopPropagation());
+ document.getElementById('copyMaker').onclick=async e=>{
+  const el=e.target;
+  try{await navigator.clipboard.writeText('鲤哥builder');el.textContent='已复制，去视频号搜索'}
+  catch{el.textContent='请在视频号搜索 鲤哥builder'}
+ };
+ const final=document.querySelector('#fin')||document.querySelector('#wish');
+ const sync=()=>{
+  const last=final.classList.contains('on')||final.style.opacity==='1';
+  const label=last?'关注模板作者 · 鲤哥 builder ↗':'模板 · 鲤哥 builder ↗';
+  if(button.textContent!==label)button.textContent=label
+ };
+ if(final)new MutationObserver(sync).observe(final,{attributes:true,attributeFilter:['class','style']});
+})();
+</script>
